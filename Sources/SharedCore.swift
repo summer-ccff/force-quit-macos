@@ -181,22 +181,23 @@ extension Color {
     }
 }
 
-final class QuitAppsPanel: NSPanel {
+final class ClientWindow: NSWindow {
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { true }
 }
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
-    private var panel: QuitAppsPanel?
+    private var panel: ClientWindow?
     private let model = QuitAppsModel()
     private var statusItem: NSStatusItem?
     private var statusMenu: NSMenu?
     private var hotKeyRef: EventHotKeyRef?
     private var hotKeyHandlerRef: EventHandlerRef?
+    private var preZoomFrame: NSRect?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.setActivationPolicy(.accessory)
+        NSApp.setActivationPolicy(.regular)
         model.onClose = { [weak self] in
             self?.hidePanel()
         }
@@ -214,8 +215,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         _ sender: NSApplication,
         hasVisibleWindows flag: Bool
     ) -> Bool {
+        if let panel, panel.isMiniaturized { panel.deminiaturize(nil) }
         showPanel()
         return true
+    }
+
+    func windowShouldClose(_ sender: NSWindow) -> Bool {
+        hidePanel()
+        return false
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -262,8 +269,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let contentSize = NSSize(width: ConceptSpec.width, height: ConceptSpec.height)
 
         if let panel {
-            panel.setContentSize(contentSize)
-            if !isReachable(origin: panel.frame.origin, size: contentSize) {
+            if panel.isMiniaturized { panel.deminiaturize(nil) }
+            if preZoomFrame == nil, panel.frame.size != contentSize {
+                panel.setContentSize(contentSize)
+            }
+            if !isReachable(origin: panel.frame.origin, size: panel.frame.size) {
                 center(panel)
             }
             panel.makeKeyAndOrderFront(nil)
@@ -271,24 +281,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             return
         }
 
-        let panel = QuitAppsPanel(
+        let panel = ClientWindow(
             contentRect: NSRect(origin: .zero, size: contentSize),
-            styleMask: [.borderless, .fullSizeContentView],
+            styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
             backing: .buffered,
             defer: false
         )
         panel.title = "Force Quit"
-        panel.backgroundColor = .clear
-        panel.isOpaque = false
+        panel.titleVisibility = .hidden
+        panel.titlebarAppearsTransparent = true
+        panel.backgroundColor = ConceptSpec.windowBackground
+        panel.isOpaque = true
         panel.isReleasedWhenClosed = false
         panel.hasShadow = true
         panel.isMovableByWindowBackground = true
         panel.delegate = self
-        panel.level = .floating
-        panel.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
+        panel.level = .normal
+        panel.collectionBehavior = [.moveToActiveSpace]
+        panel.minSize = NSSize(width: ConceptSpec.minWidth, height: ConceptSpec.minHeight)
         panel.contentView = NSHostingView(
             rootView: ConceptRootView(model: model)
         )
+        panel.standardWindowButton(.closeButton)?.target = self
+        panel.standardWindowButton(.closeButton)?.action = #selector(closeWindow(_:))
+        panel.standardWindowButton(.miniaturizeButton)?.target = self
+        panel.standardWindowButton(.miniaturizeButton)?.action = #selector(minimizeWindow(_:))
+        panel.standardWindowButton(.zoomButton)?.target = self
+        panel.standardWindowButton(.zoomButton)?.action = #selector(toggleZoom(_:))
 
         self.panel = panel
         if let savedOrigin = savedPanelOrigin(),
@@ -301,8 +320,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         NSApp.activate(ignoringOtherApps: true)
     }
 
+    @objc private func closeWindow(_ sender: Any?) {
+        hidePanel()
+    }
+
+    @objc private func minimizeWindow(_ sender: Any?) {
+        _ = panel?.miniaturize(sender)
+    }
+
+    @objc private func toggleZoom(_ sender: Any?) {
+        guard let panel else { return }
+        if let saved = preZoomFrame {
+            panel.setFrame(saved, display: true, animate: true)
+            preZoomFrame = nil
+        } else {
+            guard let screen = panel.screen ?? NSScreen.main else { return }
+            preZoomFrame = panel.frame
+            panel.setFrame(screen.visibleFrame, display: true, animate: true)
+        }
+    }
+
     func windowDidMove(_ notification: Notification) {
-        guard let movedPanel = notification.object as? QuitAppsPanel,
+        guard preZoomFrame == nil,
+              let movedPanel = notification.object as? ClientWindow,
               movedPanel === panel else { return }
         savePanelOrigin(movedPanel.frame.origin)
     }
@@ -429,7 +469,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
     }
 
-    private func center(_ panel: NSPanel) {
+    private func center(_ panel: NSWindow) {
         guard let screen = NSScreen.main else { return }
         let screenFrame = screen.visibleFrame
         let panelFrame = panel.frame

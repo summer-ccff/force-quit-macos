@@ -27,7 +27,7 @@ open "build/Force Quit.app"
 - Read system metrics through public macOS interfaces. Do not call `sudo` and do not add telemetry.
 - Keep app termination on `terminate()`; do not bypass the normal unsaved-document flow.
 - For a new metric, document its definition, refresh interval, permissions, and fallback when the hardware is unavailable.
-- Preserve the flat visual language: solid colors, crisp borders, no gradients or drop shadows in the interface.
+- Preserve the native macOS visual language: SF fonts, SF Symbols, system neutral surfaces and semantic colors, compact hierarchy, and no decorative gradients or shadows.
 
 ## Before submitting
 
@@ -36,6 +36,6 @@ make build
 make verify
 ```
 
-For interaction changes, run the app and verify at least: quitting one app with its `×`, left-click on the menu bar icon, the right-click menu, search, expanding details, dragging, and restoring the window position after restart.
+For interaction changes, run the app and verify at least: quitting one app with its row `Quit` button, red close, yellow minimize, green zoom/restore, left-click on the menu bar icon, the right-click menu, search, expanding details, dragging, and restoring the window position after restart.
 
 By submitting a pull request, you agree that your contribution is licensed under this repository's MIT License.

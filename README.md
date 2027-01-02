@@ -4,10 +4,10 @@
 
 <h1 align="center">Force Quit for macOS</h1>
 
-<p align="center">A native, flat-design, zero-telemetry menu bar utility for quitting apps one at a time while keeping an eye on your Mac.</p>
+<p align="center">A native macOS desktop client for quitting apps one at a time while keeping an eye on your Mac.</p>
 
 <p align="center">
-  <a href="https://github.com/summer-ccff/force-quit-macos/releases/latest"><img src="https://img.shields.io/github/v/release/summer-ccff/force-quit-macos?display_name=tag&color=FFB454" alt="GitHub release"></a>
+  <a href="https://github.com/summer-ccff/force-quit-macos/releases/latest"><img src="https://img.shields.io/github/v/release/summer-ccff/force-quit-macos?display_name=tag&color=0A84FF" alt="GitHub release"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-20252A" alt="macOS 14+">
   <img src="https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white" alt="Swift 5">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/summer-ccff/force-quit-macos?color=2EA44F" alt="MIT License"></a>
@@ -19,12 +19,13 @@
 
 ## Highlights
 
-- **One app at a time:** every app icon has its own `×` close button at the upper-right corner. No checklist and no separate submit step.
+- **Native macOS window:** real red, yellow, and green controls close the window to the background, minimize it, or zoom and restore it.
+- **One app at a time:** each application occupies one clean row with an explicit trailing `Quit` button. No checklist and no separate submit step.
 - **Respects the normal quit flow:** uses `NSRunningApplication.terminate()`, so apps can still show their unsaved-document prompts.
-- **Live system overview:** storage, memory, uptime, and estimated electricity cost on the main screen.
+- **Live system sidebar:** storage, memory, uptime, and estimated electricity cost stay visible without repeating titles or counts.
 - **More on demand:** CPU, thermal state, memory/storage conditions, network throughput, and battery when present.
 - **Native and quiet:** Swift, SwiftUI, AppKit, no third-party runtime dependencies, no telemetry, no uploads.
-- **Flat by design:** solid colors, hard progress fills, and 1 px borders. No gradients, blur, or drop shadows in the interface.
+- **macOS-native design:** SF fonts, SF Symbols, system neutral materials and semantic colors. Content uses solid fills, crisp borders, and compact spacing without decorative gradients or shadows.
 
 ## More status
 
@@ -63,8 +64,9 @@ open "build/Force Quit.app"
 - **Left-click** the menu bar power icon to open the window directly.
 - **Right-click / Control-click** the icon for the background utility menu.
 - Press **Control–Option–Q** to summon the window from any app.
-- Click the `×` on an app icon to quit only that app. The window stays open.
-- Search by app name, expand **More status**, or drag any non-control background to reposition the window.
+- Click the trailing `Quit` button on an app row to quit only that app. The window stays open.
+- The red window button hides the client to the background, yellow minimizes it, and green zooms to the available screen area or restores the previous size.
+- Search by app name, expand **More details**, or drag the window to reposition it.
 - Press `esc` to hide the window; the helper keeps running.
 
 ## Measurements

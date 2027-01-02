@@ -18,7 +18,7 @@ xcrun swiftc \
     -parse-as-library \
     "$ROOT/Sources/SharedCore.swift" \
     "$ROOT/Sources/SystemMetrics.swift" \
-    "$ROOT/Sources/AmberView.swift" \
+    "$ROOT/Sources/NativeDarkView.swift" \
     -o "$APP/Contents/MacOS/ForceQuit"
 
 chmod 755 "$APP/Contents/MacOS/ForceQuit"
