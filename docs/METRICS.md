@@ -39,7 +39,7 @@ estimated energy (kWh) = assumed average watts × uptime seconds ÷ 3,600,000
 estimated cost        = estimated energy × tariff per kWh
 ```
 
-Version 1.0.0 uses fixed example assumptions:
+Version 1.0.1 uses fixed example assumptions:
 
 - average power: 15 W
 - tariff: ¥0.60/kWh
@@ -70,7 +70,7 @@ CPU utilization is instantaneous and changes quickly. A brief spike shortly afte
 - Rate: difference from the previous cumulative counters divided by the actual elapsed sample time.
 - The first sample has no history and reports 0 B/s.
 
-Limiting counters to `en*` avoids double-counting VPN, loopback, bridge, and AirDrop traffic. A Mac using a non-`en*` physical interface name may show a lower network value. This is a known limitation of 1.0.0.
+Limiting counters to `en*` avoids double-counting VPN, loopback, bridge, and AirDrop traffic. A Mac using a non-`en*` physical interface name may show a lower network value. This is a known limitation of 1.0.1.
 
 ## Battery
 

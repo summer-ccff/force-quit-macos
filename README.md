@@ -40,10 +40,10 @@
 
 ## Install
 
-Download `ForceQuit-1.0.0-macOS-arm64.zip` from [Releases](https://github.com/summer-ccff/force-quit-macos/releases/latest):
+Download `ForceQuit-1.0.1-macOS-arm64.zip` from [Releases](https://github.com/summer-ccff/force-quit-macos/releases/latest):
 
 ```bash
-unzip ForceQuit-1.0.0-macOS-arm64.zip -d ~/Downloads
+unzip ForceQuit-1.0.1-macOS-arm64.zip -d ~/Downloads
 mv ~/Downloads/"Force Quit.app" /Applications/
 open "/Applications/Force Quit.app"
 ```
