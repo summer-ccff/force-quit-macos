@@ -10,6 +10,7 @@ First public release.
 
 - Native macOS dark client interface using the system neutral palette, system blue, SF fonts, and SF Symbols.
 - Real red, yellow, and green window controls: close to background, minimize, and zoom/restore.
+- Standard macOS application, File, Edit, and Window menus with About, Hide, Quit, Close Window, editing, Minimize, Zoom, and Bring All to Front actions.
 - A compact unified header with no repeated product title, brand icon, or duplicated running counts.
 - One clean list row per app, with an explicit trailing `Quit` button for that app only.
 - Left-click the menu bar icon to open the window; right-click for the utility menu.

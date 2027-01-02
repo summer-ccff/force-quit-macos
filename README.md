@@ -20,6 +20,7 @@
 ## Highlights
 
 - **Native macOS window:** real red, yellow, and green controls close the window to the background, minimize it, or zoom and restore it.
+- **Standard macOS menus:** Force Quit, File, Edit, and Window menus provide About, Hide, Quit, Close Window, text editing, Minimize, Zoom, and Bring All to Front with standard shortcuts.
 - **One app at a time:** each application occupies one clean row with an explicit trailing `Quit` button. No checklist and no separate submit step.
 - **Respects the normal quit flow:** uses `NSRunningApplication.terminate()`, so apps can still show their unsaved-document prompts.
 - **Live system sidebar:** storage, memory, uptime, and estimated electricity cost stay visible without repeating titles or counts.
@@ -66,6 +67,7 @@ open "build/Force Quit.app"
 - Press **Control–Option–Q** to summon the window from any app.
 - Click the trailing `Quit` button on an app row to quit only that app. The window stays open.
 - The red window button hides the client to the background, yellow minimizes it, and green zooms to the available screen area or restores the previous size.
+- Use standard macOS shortcuts such as `⌘W` to hide the window, `⌘M` to minimize, `⌘H` to hide the app, and `⌘Q` to quit the client completely.
 - Search by app name, expand **More details**, or drag the window to reposition it.
 - Press `esc` to hide the window; the helper keeps running.
 

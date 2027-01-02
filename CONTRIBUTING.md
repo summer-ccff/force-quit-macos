@@ -36,6 +36,6 @@ make build
 make verify
 ```
 
-For interaction changes, run the app and verify at least: quitting one app with its row `Quit` button, red close, yellow minimize, green zoom/restore, left-click on the menu bar icon, the right-click menu, search, expanding details, dragging, and restoring the window position after restart.
+For interaction changes, run the app and verify at least: quitting one app with its row `Quit` button, red close, yellow minimize, green zoom/restore, standard macOS menus and shortcuts, left-click on the menu bar icon, the right-click menu, search, expanding details, dragging, and restoring the window position after restart.
 
 By submitting a pull request, you agree that your contribution is licensed under this repository's MIT License.
